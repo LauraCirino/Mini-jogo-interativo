@@ -24,3 +24,20 @@ function alterarVida(valor){
     barra.style.background = vidaJogador > 60 ? "green" : vidaJogador > 30 ? "yellow" : "red";
     if(vidaJogador === 0) document.getElementById("dialogo").innerText = "Voce perdeu"
 }
+
+function abrirLoja(){
+    let escolha = confirm("deseja comprar uma poçâo de cura por 10 moedas?");
+    if(escolha) alterarVida(30);
+}
+
+function ataqueEspecial(){
+    VidaInimigo -= 25;
+    if(VidaInimigo < 0) VidaInimigo = 0;
+    let barra = document.getElementById("vida-inimigo");
+    barra.style.width = VidaInimigo + "%";
+    document.getElementById("enemy").style.transform = "scale(1.2)";
+    setTimeout(() => document.getElementById("enemy").style.transform = "scale(1)", 200);
+
+    if(VidaInimigo === 0) document.getElementById("dialogo").innerText = "Voce venceu!";
+}
+
