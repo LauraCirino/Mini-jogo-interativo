@@ -12,3 +12,15 @@ document.addEventListener("keydown", (e) => {
     if(e.key === "ArrowDown" && posY < 380) posY += 20;
     document.getElementById("player").style.top = posY + "px";
 })
+
+
+function alterarVida(valor){
+    vidaJogador += valor;
+    if(vidaJogador > 100) vidaJogador = 100;
+    if(vidaJogador < 0) vidaJogador = 0
+
+    let barra =  document.getElementById("vida-player");
+    barra.style.width = vidaJogador + "%";
+    barra.style.background = vidaJogador > 60 ? "green" : vidaJogador > 30 ? "yellow" : "red";
+    if(vidaJogador === 0) document.getElementById("dialogo").innerText = "Voce perdeu"
+}
